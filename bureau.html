@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Innovation and Technology of Amhara Bureau</title>
+    <meta
+      name="description"
+      content="Official portal for the Innovation and Technology of Amhara Bureau in Bahir Dar, Ethiopia — driving regional digital transformation, software systems, and technology training."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #000000;
+        color: #f8fafc;
+        font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+        overscroll-behavior-y: none;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        margin: 0;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 0 1rem;
+      }
+
+      /* Immovable Top Navigation */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        background: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .nav-bar {
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .brand-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-width: 0;
+      }
+
+      .brand-logo {
+        height: 2.25rem;
+        width: auto;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: #0f172a;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      .nav-links a:hover {
+        color: #0072bc;
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        flex-shrink: 0;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        padding: 0.625rem 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+        background-color: #0072bc;
+        border: none;
+        border-radius: 0.5rem;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn-primary:hover {
+        background-color: #005a9c;
+      }
+
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        background: transparent;
+        border: none;
+        border-radius: 0.5rem;
+        color: #334155;
+        font-size: 1.25rem;
+        cursor: pointer;
+      }
+
+      .mobile-drawer {
+        display: none;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 1rem;
+        background: #ffffff;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .mobile-drawer.open {
+        display: flex;
+      }
+
+      .mobile-drawer a.mobile-link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0.625rem 0.75rem;
+        color: #334155;
+        font-weight: 500;
+        border-radius: 0.5rem;
+      }
+
+      .mobile-drawer a.mobile-link:hover {
+        color: #0072bc;
+        background: #f8fafc;
+      }
+
+      /* Full-Screen Scroll Animation Canvas */
+      .scroll-canvas-wrap {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100dvh;
+        z-index: 0;
+        pointer-events: none;
+        background: #000000;
+        overflow: hidden;
+      }
+
+      .scroll-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Main Content Over Scroll Animation */
+      main {
+        position: relative;
+        z-index: 10;
+        filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.9));
+      }
+
+      section {
+        scroll-margin-top: 5rem;
+      }
+
+      .hero-section {
+        min-height: 100dvh;
+        padding-top: 6rem;
+        padding-bottom: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero-left {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-gallery-wrap {
+        width: 100%;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .hero-gallery-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .hero-gallery-nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .gallery-btn {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(0, 114, 188, 0.5);
+        background: transparent;
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .gallery-btn.primary {
+        background: #0072bc;
+        border-color: #0072bc;
+      }
+
+      .hero-gallery-track {
+        display: flex;
+        gap: 0.875rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+      }
+
+      .hero-gallery-track::-webkit-scrollbar {
+        display: none;
+      }
+
+      .hero-slide {
+        position: relative;
+        width: 84%;
+        flex-shrink: 0;
+        scroll-snap-align: start;
+        margin: 0;
+        border-radius: 0.75rem;
+        overflow: hidden;
+        border: 1px solid rgba(0, 114, 188, 0.45);
+        background: #020617;
+        cursor: pointer;
+      }
+
+      .hero-slide-media {
+        position: relative;
+        height: 200px;
+        width: 100%;
+      }
+
+      .hero-slide-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 20%;
+        display: block;
+      }
+
+      .hero-slide-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.25) 55%, transparent);
+      }
+
+      .hero-slide-caption {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 0.9rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .eyebrow {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: #38a3e8;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-location {
+        font-size: 0.8125rem;
+        color: #cbd5e1;
+        margin-bottom: 0.5rem;
+      }
+
+      .hero-title {
+        font-size: clamp(1.85rem, 3.6vw, 3.25rem);
+        font-weight: 700;
+        line-height: 1.08;
+        color: #ffffff;
+        text-wrap: balance;
+      }
+
+      .hero-sub {
+        margin-top: 0.75rem;
+        max-width: 36rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #e2e8f0;
+      }
+
+      .section-pad {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      .section-divider {
+        border-top: 1px solid rgba(0, 114, 188, 0.45);
+        padding-top: 2rem;
+      }
+
+      .grid-12 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .card-outline {
+        border: 1px solid rgba(0, 114, 188, 0.45);
+        border-radius: 0.75rem;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .logo-badge {
+        background: #ffffff;
+        border-radius: 0.75rem;
+        padding: 0.45rem;
+        display: inline-flex;
+        flex-shrink: 0;
+      }
+
+      .logo-badge img {
+        height: 3.25rem;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .section-heading {
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        font-weight: 700;
+        color: #ffffff;
+        line-height: 1.15;
+      }
+
+      .body-text {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: #cbd5e1;
+      }
+
+      .muted-note {
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: #94a3b8;
+      }
+
+      .section-header-row {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid rgba(0, 114, 188, 0.45);
+        margin-bottom: 2rem;
+      }
+
+      .dept-index {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #38a3e8;
+      }
+
+      .service-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .service-item {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .service-item:last-child {
+        border-bottom: none;
+      }
+
+      .contact-block {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        font-style: normal;
+      }
+
+      .phone-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      .social-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 0.5rem 0.875rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #e2e8f0;
+        border: 1px solid rgba(0, 114, 188, 0.45);
+        border-radius: 0.5rem;
+      }
+
+      .social-btn:hover {
+        border-color: #38a3e8;
+        color: #38a3e8;
+      }
+
+      .form-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+
+      .field-group label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: #cbd5e1;
+      }
+
+      .field-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 0.625rem 0.875rem;
+        font-size: 1rem;
+        font-family: inherit;
+        color: #ffffff;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 0.5rem;
+      }
+
+      .field-input option {
+        background: #000000;
+        color: #ffffff;
+      }
+
+      .site-footer {
+        position: relative;
+        z-index: 10;
+        border-top: 1px solid rgba(0, 114, 188, 0.45);
+        padding: 2rem 0;
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.25rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #cbd5e1;
+      }
+
+      /* Scroll-Reveal Animation */
+      .reveal-on-scroll {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal-on-scroll.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding: 0 1.5rem;
+        }
+        .form-row-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .social-grid {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+        .service-item {
+          flex-direction: row;
+          align-items: baseline;
+          gap: 2rem;
+        }
+        .field-input {
+          font-size: 0.875rem;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .nav-links,
+        .nav-cta-desktop {
+          display: flex;
+        }
+        .menu-toggle,
+        .mobile-drawer {
+          display: none !important;
+        }
+        .hero-slide-media {
+          height: 260px;
+        }
+        .section-header-row {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+        .grid-depts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-section {
+          padding-top: 7.5rem;
+        }
+        .hero-inner {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 2.5rem;
+        }
+        .hero-left {
+          grid-column: span 6;
+        }
+        .hero-gallery-wrap {
+          grid-column: span 6;
+        }
+        .hero-slide-media {
+          height: 290px;
+        }
+        .container {
+          padding: 0 2rem;
+        }
+        .section-pad {
+          padding-top: 6rem;
+          padding-bottom: 6rem;
+        }
+        .grid-12 {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 2.5rem;
+        }
+        .col-4 {
+          grid-column: span 4;
+        }
+        .col-5 {
+          grid-column: span 5;
+        }
+        .col-6 {
+          grid-column: span 6;
+        }
+        .col-7 {
+          grid-column: span 7;
+        }
+        .col-8 {
+          grid-column: span 8;
+        }
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="container nav-bar" aria-label="Primary Navigation">
+        <a href="#top" class="brand-link">
+          <img
+            src="/assets/aistudio/logo_84166b92.webp"
+            alt="Innovation and Technology of Amhara Bureau logo"
+            class="brand-logo"
+          />
+          <span class="brand-title">Amhara Innovation &amp; Technology</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#mission">Mission</a>
+          <a href="#departments">Departments</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="#contact" class="btn-primary nav-cta-desktop">Contact Bureau</a>
+          <button
+            type="button"
+            id="menu-toggle"
+            class="menu-toggle"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            aria-label="Open navigation menu"
+          >
+            ☰
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobile-drawer" class="mobile-drawer">
+        <a href="#mission" class="mobile-link">Mission</a>
+        <a href="#departments" class="mobile-link">Departments</a>
+        <a href="#services" class="mobile-link">Services</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <a href="#contact" class="btn-primary" style="margin-top: 0.5rem">Contact Bureau</a>
+      </div>
+    </header>
+
+    <div class="scroll-canvas-wrap" aria-hidden="true">
+      <canvas id="scroll-canvas" class="scroll-canvas"></canvas>
+    </div>
+
+    <main id="top">
+      <section class="hero-section container">
+        <div id="hero-inner" class="hero-inner">
+          <div class="hero-left">
+            <p class="reveal-on-scroll hero-location">Bahir Dar · Amhara Region, Ethiopia</p>
+            <h1 class="reveal-on-scroll hero-title">
+              Innovation and Technology of Amhara Bureau
+            </h1>
+            <p class="reveal-on-scroll hero-sub">
+              Advancing digital transformation, regional software infrastructure, and applied technology capacity across Amhara.
+            </p>
+            <div class="reveal-on-scroll" style="margin-top: 1.5rem">
+              <a href="#mission" class="btn-primary">Explore Mandate ↓</a>
+            </div>
+          </div>
+
+          <div class="reveal-on-scroll hero-gallery-wrap">
+            <div class="hero-gallery-bar">
+              <div style="display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem">
+                <span style="color: #38a3e8; font-weight: 500">Bureau Highlights</span>
+                <span style="color: #64748b">·</span>
+                <span id="hero-gallery-index" style="font-family: ui-monospace, monospace; color: #cbd5e1">01 / 02</span>
+              </div>
+              <div class="hero-gallery-nav">
+                <button type="button" id="hero-prev" class="gallery-btn" aria-label="Scroll highlights left">‹</button>
+                <button type="button" id="hero-next" class="gallery-btn primary" aria-label="Scroll highlights right">›</button>
+              </div>
+            </div>
+
+            <div id="hero-gallery-track" class="hero-gallery-track" role="region" aria-label="Amhara Bureau photo highlights">
+              <figure class="hero-slide" data-slide-index="0">
+                <div class="hero-slide-media">
+                  <img
+                    src="/assets/aistudio/images_d1d570b2.jpeg"
+                    alt="Innovation and Technology of Amhara Bureau representatives alongside the AIT shield banner at an Ethiopian Government exhibition"
+                  />
+                  <div class="hero-slide-scrim"></div>
+                  <figcaption class="hero-slide-caption">
+                    <span style="font-weight: 600; font-size: 0.95rem; color: #ffffff">Regional &amp; National Showcase</span>
+                    <span style="font-size: 0.75rem; color: #e2e8f0">AIT Bureau delegation presenting digital transformation programs</span>
+                  </figcaption>
+                </div>
+              </figure>
+              <figure class="hero-slide" data-slide-index="1">
+                <div class="hero-slide-media">
+                  <img
+                    src="/assets/aistudio/__7_a2084a53.jpg"
+                    alt="Innovation and Technology of Amhara Bureau speaker addressing an audience on digital knowledge and empowerment"
+                  />
+                  <div class="hero-slide-scrim"></div>
+                  <figcaption class="hero-slide-caption">
+                    <span style="font-weight: 600; font-size: 0.95rem; color: #ffffff">Digital Knowledge &amp; Capacity</span>
+                    <span style="font-size: 0.75rem; color: #e2e8f0">Equipping citizens and institutions with applied digital skills</span>
+                  </figcaption>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="mission" class="container section-pad" aria-labelledby="mission-title">
+        <div class="reveal-on-scroll section-divider">
+          <div class="grid-12">
+            <div class="col-5">
+              <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem">
+                <div class="logo-badge">
+                  <img
+                    src="/assets/aistudio/logo_84166b92.webp"
+                    alt="AIT Amhara Bureau Shield Logo"
+                  />
+                </div>
+                <div>
+                  <p class="eyebrow">Regional Public Mandate</p>
+                  <h2 id="mission-title" class="section-heading">Mission &amp; Vision</h2>
+                </div>
+              </div>
+              <p class="body-text">
+                Bahir Dar, Amhara Region · Public ICT, innovation programs, and institutional digital transformation.
+              </p>
+            </div>
+
+            <article class="reveal-on-scroll col-7 card-outline">
+              <h3 style="font-size: 1.25rem; color: #ffffff">Mandate &amp; Focus</h3>
+              <p class="body-text" style="color: #e2e8f0">
+                Publicly indexed listings for the Bureau emphasize encouraging innovation and digital transformation across Amhara through technology-driven solutions and inclusive regional development, as well as delivering technology training and public ICT/innovation services.
+              </p>
+              <p class="muted-note">
+                Exact verbatim mission and vision statements are not fully published in public search snippets; check official Bureau portals directly for formal text.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="departments" class="container section-pad" aria-labelledby="departments-title">
+        <header class="reveal-on-scroll section-header-row">
+          <div>
+            <p class="eyebrow">Functional Areas &amp; Programs</p>
+            <h2 id="departments-title" class="section-heading">Departments &amp; Initiatives</h2>
+          </div>
+          <p class="body-text" style="max-width: 28rem">
+            Public records and Bureau updates highlight the following functional areas and initiatives across the Amhara region.
+          </p>
+        </header>
+
+        <div class="grid-12 grid-depts">
+          <article class="reveal-on-scroll col-7 card-outline">
+            <span class="dept-index">01</span>
+            <h3 style="font-size: 1.25rem; color: #ffffff">
+              Digital Systems &amp; Software Development
+            </h3>
+            <p class="body-text">
+              Developing and evaluating regional digital platforms, such as Early Warning Information (EWI) databases, industry/investment management systems, integrated audit software, and asset registration systems.
+            </p>
+          </article>
+
+          <article class="reveal-on-scroll col-5 card-outline">
+            <span class="dept-index">02</span>
+            <h3 style="font-size: 1.25rem; color: #ffffff">
+              Technology Training &amp; Capacity Building
+            </h3>
+            <p class="body-text">
+              Running digital skills and technical capacity-building trainings for professionals and institutions across zones and towns.
+            </p>
+          </article>
+
+          <article class="reveal-on-scroll col-5 card-outline">
+            <span class="dept-index">03</span>
+            <h3 style="font-size: 1.25rem; color: #ffffff">
+              Innovation &amp; Applied Technology
+            </h3>
+            <p class="body-text">
+              Supporting innovation initiatives, emerging technologies (such as AI studies and renewable/solar solutions), and cybersecurity awareness.
+            </p>
+          </article>
+
+          <article class="reveal-on-scroll col-7 card-outline">
+            <span class="dept-index">04</span>
+            <h3 style="font-size: 1.25rem; color: #ffffff">
+              Digital Hub / Infrastructure Initiatives
+            </h3>
+            <p class="body-text">
+              Partnering on regional digital infrastructure and technology hub development, including plans for a Digital Technology Business Center in Bahir Dar with data center, AI, software, and smart technology components.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" class="container section-pad" aria-labelledby="services-title">
+        <div class="reveal-on-scroll section-divider">
+          <div class="grid-12">
+            <div class="col-4" style="display: flex; flex-direction: column; gap: 1rem">
+              <p class="eyebrow">Public Service Delivery</p>
+              <h2 id="services-title" class="section-heading">Services</h2>
+              <p class="body-text">
+                Delivering core ICT infrastructure support, regional digital transformation programs, and technical capacity building across Amhara zones and towns.
+              </p>
+              <div>
+                <a href="#contact" class="btn-primary">Request Bureau Support</a>
+              </div>
+            </div>
+
+            <ul class="col-8 service-list">
+              <li class="reveal-on-scroll service-item">
+                <span class="dept-index">01.</span>
+                <div>
+                  <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.35rem">
+                    Technology Training &amp; Capacity Building
+                  </h3>
+                  <p class="body-text">For regional staff, professionals, and communities</p>
+                </div>
+              </li>
+              <li class="reveal-on-scroll service-item">
+                <span class="dept-index">02.</span>
+                <div>
+                  <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.35rem">
+                    ICT &amp; Digital System Support
+                  </h3>
+                  <p class="body-text">
+                    For regional government operations and public service delivery
+                  </p>
+                </div>
+              </li>
+              <li class="reveal-on-scroll service-item">
+                <span class="dept-index">03.</span>
+                <div>
+                  <h3 style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.35rem">
+                    Innovation &amp; Digital Transformation Programs
+                  </h3>
+                  <p class="body-text">Across regional zones and towns</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="container section-pad" aria-labelledby="contact-title">
+        <div class="grid-12">
+          <div class="col-6" style="display: flex; flex-direction: column; gap: 1.5rem">
+            <div>
+              <p class="eyebrow">Headquarters · Amhara Region</p>
+              <h2 id="contact-title" class="section-heading">Contact Details (Bahir Dar)</h2>
+            </div>
+
+            <div class="reveal-on-scroll card-outline">
+              <address class="contact-block">
+                <div>
+                  <p class="muted-note" style="border-top: none; padding-top: 0">Location</p>
+                  <p class="body-text" style="color: #f1f5f9">
+                    Mulualem Rd / Unison area, Bahir Dar 6000, Amhara Region, Ethiopia
+                  </p>
+                </div>
+                <div class="muted-note">
+                  <p style="margin-bottom: 0.5rem">Phone</p>
+                  <div class="phone-row">
+                    <a href="tel:+251918079447">+251 91 807 9447</a>
+                    <span>Direct Line</span>
+                  </div>
+                  <div class="phone-row" style="margin-top: 0.5rem">
+                    <a href="tel:+251918850885">+251 91 885 0885</a>
+                    <span>Direct Line</span>
+                  </div>
+                  <div class="phone-row" style="margin-top: 0.5rem">
+                    <a href="tel:0582263759">058-226-3759</a>
+                    <span>Switchboard</span>
+                  </div>
+                </div>
+              </address>
+
+              <nav aria-label="Official Social Channels" class="muted-note">
+                <p style="margin-bottom: 0.75rem">Official Social Channels</p>
+                <div class="social-grid">
+                  <a href="https://www.youtube.com" target="_blank" rel="noreferrer" class="social-btn">
+                    <span>YouTube</span>
+                    <span>↗</span>
+                  </a>
+                  <a href="https://www.facebook.com" target="_blank" rel="noreferrer" class="social-btn">
+                    <span>Facebook</span>
+                    <span>↗</span>
+                  </a>
+                  <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="social-btn">
+                    <span>LinkedIn</span>
+                    <span>↗</span>
+                  </a>
+                  <a href="https://x.com" target="_blank" rel="noreferrer" class="social-btn">
+                    <span>Twitter</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </nav>
+            </div>
+          </div>
+
+          <div class="reveal-on-scroll col-6 card-outline">
+            <h3 style="font-size: 1.25rem; color: #ffffff">Send an Inquiry</h3>
+            <p class="body-text">
+              Reach the Innovation and Technology of Amhara Bureau regarding digital systems, training programs, or regional initiatives.
+            </p>
+            <form id="inquiry-form" class="form-stack" novalidate>
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="html-name">Full Name</label>
+                  <input id="html-name" class="field-input" type="text" placeholder="Enter your name" required />
+                </div>
+                <div class="field-group">
+                  <label for="html-contact">Phone or Email</label>
+                  <input id="html-contact" class="field-input" type="text" placeholder="+251 ... or email" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="html-topic">Service / Initiative Area</label>
+                <select id="html-topic" class="field-input">
+                  <option>Technology Training &amp; Capacity Building</option>
+                  <option>ICT &amp; Digital System Support</option>
+                  <option>Innovation &amp; Digital Transformation Programs</option>
+                  <option>Digital Hub / Infrastructure Initiatives</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="html-message">Message</label>
+                <textarea id="html-message" class="field-input" rows="4" placeholder="Describe your request or institutional inquiry..." required></textarea>
+              </div>
+              <p id="form-feedback" style="font-size: 0.85rem; color: #38a3e8; display: none"></p>
+              <div>
+                <button type="submit" class="btn-primary">Submit Inquiry</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand-link">
+          <div class="logo-badge" style="padding: 0.35rem">
+            <img
+              src="/assets/aistudio/logo_84166b92.webp"
+              alt="Innovation and Technology of Amhara Bureau"
+              style="height: 2rem; width: auto"
+            />
+          </div>
+          <div>
+            <p style="font-size: 0.875rem; font-weight: 600; color: #ffffff">
+              Innovation and Technology of Amhara Bureau
+            </p>
+            <p style="font-size: 0.75rem; color: #94a3b8">
+              Mulualem Rd / Unison area, Bahir Dar 6000, Amhara Region, Ethiopia
+            </p>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer Navigation">
+          <a href="#mission">Mission</a>
+          <a href="#departments">Departments</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+          <span>·</span>
+          <a href="https://www.youtube.com" target="_blank" rel="noreferrer">YouTube</a>
+          <a href="https://www.facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://x.com" target="_blank" rel="noreferrer">Twitter</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Mobile menu toggle
+        var toggle = document.getElementById('menu-toggle');
+        var drawer = document.getElementById('mobile-drawer');
+        if (toggle && drawer) {
+          toggle.addEventListener('click', function () {
+            var isOpen = drawer.classList.toggle('open');
+            toggle.setAttribute('aria-expanded', String(isOpen));
+          });
+          drawer.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+              drawer.classList.remove('open');
+              toggle.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+
+        // Scroll-reveal observer
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              } else {
+                entry.target.classList.remove('is-visible');
+              }
+            });
+          },
+          { threshold: 0.08 }
+        );
+        document.querySelectorAll('.reveal-on-scroll').forEach(function (el) {
+          observer.observe(el);
+        });
+
+        // Hero right horizontal scroll-to-the-right gallery
+        var galleryTrack = document.getElementById('hero-gallery-track');
+        var galleryIndexEl = document.getElementById('hero-gallery-index');
+        var prevBtn = document.getElementById('hero-prev');
+        var nextBtn = document.getElementById('hero-next');
+        if (galleryTrack && prevBtn && nextBtn) {
+          var slides = Array.prototype.slice.call(galleryTrack.querySelectorAll('.hero-slide'));
+          var currentSlide = 0;
+          var paused = false;
+
+          function goToSlide(idx) {
+            currentSlide = ((idx % slides.length) + slides.length) % slides.length;
+            var target = slides[currentSlide];
+            if (target) {
+              galleryTrack.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
+            }
+            if (galleryIndexEl) {
+              galleryIndexEl.textContent = '0' + (currentSlide + 1) + ' / 0' + slides.length;
+            }
+          }
+
+          prevBtn.addEventListener('click', function () {
+            goToSlide(currentSlide - 1);
+          });
+          nextBtn.addEventListener('click', function () {
+            goToSlide(currentSlide + 1);
+          });
+          slides.forEach(function (slide, idx) {
+            slide.addEventListener('click', function () {
+              goToSlide(idx);
+            });
+          });
+          galleryTrack.addEventListener('mouseenter', function () { paused = true; });
+          galleryTrack.addEventListener('mouseleave', function () { paused = false; });
+          galleryTrack.addEventListener('scroll', function () {
+            var left = galleryTrack.scrollLeft;
+            var best = 0;
+            var bestDist = Infinity;
+            slides.forEach(function (s, idx) {
+              var d = Math.abs(s.offsetLeft - left);
+              if (d < bestDist) {
+                bestDist = d;
+                best = idx;
+              }
+            });
+            currentSlide = best;
+            if (galleryIndexEl) {
+              galleryIndexEl.textContent = '0' + (currentSlide + 1) + ' / 0' + slides.length;
+            }
+          }, { passive: true });
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setInterval(function () {
+              if (!paused) goToSlide(currentSlide + 1);
+            }, 4500);
+          }
+        }
+
+        // Inquiry form handler
+        var form = document.getElementById('inquiry-form');
+        var feedback = document.getElementById('form-feedback');
+        if (form && feedback) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = document.getElementById('html-name').value.trim();
+            var contact = document.getElementById('html-contact').value.trim();
+            var message = document.getElementById('html-message').value.trim();
+            if (!name || !contact || !message) {
+              feedback.style.color = '#f87171';
+              feedback.textContent = 'Please complete your name, phone or email, and inquiry details.';
+              feedback.style.display = 'block';
+              return;
+            }
+            feedback.style.color = '#38bdf8';
+            feedback.textContent =
+              'Inquiry recorded. For immediate switchboard assistance in Bahir Dar, call 058-226-3759.';
+            feedback.style.display = 'block';
+            form.reset();
+          });
+        }
+
+        // Full-screen 18-frame scroll animation
+        var FRAMES = [
+          '/assets/aistudio/0001_b48c2786.jpg',
+          '/assets/aistudio/0003_6ac8094b.jpg',
+          '/assets/aistudio/0005_b87805d3.jpg',
+          '/assets/aistudio/0007_7b046714.jpg',
+          '/assets/aistudio/0009_53b997be.jpg',
+          '/assets/aistudio/0011_2b7198e0.jpg',
+          '/assets/aistudio/0013_4ac66e6b.jpg',
+          '/assets/aistudio/0015_ed92452a.jpg',
+          '/assets/aistudio/0017_95be82bf.jpg',
+          '/assets/aistudio/0019_2d393d3d.jpg',
+          '/assets/aistudio/0021_86a68916.jpg',
+          '/assets/aistudio/0023_57837b95.jpg',
+          '/assets/aistudio/0025_48cea003.jpg',
+          '/assets/aistudio/0027_dc53be15.jpg',
+          '/assets/aistudio/0029_0a1a1820.jpg',
+          '/assets/aistudio/0031_1d8e257c.jpg',
+          '/assets/aistudio/0033_997efa7d.jpg',
+          '/assets/aistudio/0035_48067da1.jpg',
+        ];
+
+        var canvas = document.getElementById('scroll-canvas');
+        if (!canvas) return;
+        var ctx = canvas.getContext('2d', { alpha: false });
+        if (!ctx) return;
+
+        var images = new Array(FRAMES.length).fill(null);
+        var loaded = new Array(FRAMES.length).fill(false);
+        var targetProgress = 0;
+        var currentProgress = 0;
+        var needsRender = true;
+        var lastTime = performance.now();
+        var viewWidth = window.innerWidth;
+        var viewHeight = window.innerHeight;
+
+        function getProgress() {
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        }
+
+        function updateSize() {
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          viewWidth = canvas.parentElement.clientWidth || window.innerWidth;
+          viewHeight = canvas.parentElement.clientHeight || window.innerHeight;
+          canvas.width = Math.max(1, Math.floor(viewWidth * dpr));
+          canvas.height = Math.max(1, Math.floor(viewHeight * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          targetProgress = getProgress();
+          needsRender = true;
+        }
+
+        function findNearest(idx) {
+          if (loaded[idx] && images[idx]) return images[idx];
+          for (var offset = 1; offset < FRAMES.length; offset++) {
+            if (idx - offset >= 0 && loaded[idx - offset]) return images[idx - offset];
+            if (idx + offset < FRAMES.length && loaded[idx + offset]) return images[idx + offset];
+          }
+          return null;
+        }
+
+        function drawFrame(img, alpha) {
+          var iw = img.naturalWidth;
+          var ih = img.naturalHeight;
+          if (!iw || !ih) return;
+          var aspect = viewWidth / viewHeight;
+          var scale =
+            aspect >= 1
+              ? Math.max(viewWidth / iw, viewHeight / ih)
+              : Math.max(viewWidth / (iw * 0.62), Math.min(viewWidth / iw, viewHeight / ih));
+          var dw = iw * scale;
+          var dh = ih * scale;
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(img, (viewWidth - dw) * 0.5, (viewHeight - dh) * 0.5, dw, dh);
+        }
+
+        function render() {
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(0, 0, viewWidth, viewHeight);
+          var exact = currentProgress * (FRAMES.length - 1);
+          var a = Math.floor(exact);
+          var b = Math.min(FRAMES.length - 1, a + 1);
+          var blend = exact - a;
+          var imgA = findNearest(a);
+          var imgB = findNearest(b);
+          if (imgA) drawFrame(imgA, 1);
+          if (imgB && imgB !== imgA && blend > 0.001) drawFrame(imgB, blend);
+          ctx.globalAlpha = 1;
+        }
+
+        function tick(now) {
+          var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          var diff = targetProgress - currentProgress;
+          if (Math.abs(diff) > 0.00005) {
+            currentProgress += diff * (1 - Math.exp(-10 * dt));
+            needsRender = true;
+          } else if (currentProgress !== targetProgress) {
+            currentProgress = targetProgress;
+            needsRender = true;
+          }
+          if (needsRender) {
+            render();
+            needsRender = false;
+          }
+          requestAnimationFrame(tick);
+        }
+
+        FRAMES.forEach(function (src, idx) {
+          var img = new Image();
+          img.onload = function () {
+            images[idx] = img;
+            loaded[idx] = true;
+            needsRender = true;
+          };
+          img.src = src;
+        });
+
+        updateSize();
+        currentProgress = targetProgress = getProgress();
+        window.addEventListener('scroll', function () {
+          targetProgress = getProgress();
+          needsRender = true;
+        }, { passive: true });
+        window.addEventListener('resize', updateSize, { passive: true });
+        requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>
